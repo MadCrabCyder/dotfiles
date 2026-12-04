@@ -13,7 +13,7 @@ function dots {
 echo "📦 Cloning dotfiles from $DOTFILES_REPO..."
 
 # Clone as a bare repo
-git clone --bare "$DOTFILES_REPO" "$DOTFILES_DIR"
+git clone --bare --branch master "$DOTFILES_REPO" "$DOTFILES_DIR"
 
 echo "📁 Backing up conflicting files..."
 mkdir -p "$BACKUP_DIR"
@@ -33,14 +33,11 @@ fi
 
 dots config --local status.showUntrackedFiles no
 
-# Set HEAD and update master to origin/master
-
+# Save the fetch mapping Git uses to resolve the upstream branch.
 echo "🔧 Configuring tracking..."
-dots fetch origin "+refs/heads/*:refs/remotes/origin/*"
-dots update-ref refs/heads/master $(dots rev-parse origin/master)
-dots symbolic-ref HEAD refs/heads/master
-dots config branch.master.remote origin
-dots config branch.master.merge refs/heads/master
+dots config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
+dots fetch origin
+dots branch --set-upstream-to=origin/master master
 
 echo "✅ Dotfiles installed and tracking origin/master"
 
