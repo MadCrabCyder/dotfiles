@@ -75,19 +75,24 @@ function dots_check_remote_status {
 
 # Check for local and remote changes in dotfiles
 function dots_check {
-    if [[ "${1:-}" == "--refresh" ]]; then
-        dots_check_local_status
-        dots_check_remote_status --refresh
-        return $?
-    fi
+    local remote_options=()
 
-    if [[ $# -gt 0 ]]; then
-        echo "Usage: dots_check [--refresh]"
+    if [[ $# -gt 1 ]]; then
+        echo "Usage: dots_check [--local | --refresh]"
         return 2
     fi
 
+    case "${1---refresh}" in
+        --refresh) remote_options+=(--refresh) ;;
+        --local) ;;
+        *)
+            echo "Usage: dots_check [--local | --refresh]"
+            return 2
+            ;;
+    esac
+
     dots_check_local_status
-    dots_check_remote_status
+    dots_check_remote_status "${remote_options[@]}"
 }
 
 function dots_update_prompt_status {
