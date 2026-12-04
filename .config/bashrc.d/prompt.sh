@@ -56,7 +56,7 @@ git_update_prompt_status() {
         summary+="↓"
     fi
 
-    GIT_PROMPT_STATUS="${branch}${summary}"
+    GIT_PROMPT_STATUS="${branch}${summary:-✓}"
 }
 
 if declare -p precmd_functions >/dev/null 2>&1; then
