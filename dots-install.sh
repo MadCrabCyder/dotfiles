@@ -42,4 +42,5 @@ dots branch --set-upstream-to=origin/master master
 echo "✅ Dotfiles installed and tracking origin/master"
 
 echo "🌀 Installing Atuin..."
-curl --proto '=https' --tlsv1.2 -LsSf https://github.com/atuinsh/atuin/releases/latest/download/atuin-installer.sh | sh -s -- --no-modify-path
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/atuinsh/atuin/releases/latest/download/atuin-installer.sh |
+    ATUIN_NO_MODIFY_PATH=1 sh
