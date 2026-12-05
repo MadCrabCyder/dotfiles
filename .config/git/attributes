@@ -1,0 +1,4 @@
+# Keep shell scripts on LF across Windows, WSL, and Linux.
+*.sh text eol=lf
+*.bash text eol=lf
+*.ps1 text eol=lf

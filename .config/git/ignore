@@ -1,0 +1,12 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Vim swap files
+.*.sw[a-p]
+
+# Editor backup files
+*~
+
+# Keep project-specific rules in each repository's .gitignore.

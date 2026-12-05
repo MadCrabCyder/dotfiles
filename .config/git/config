@@ -1,10 +1,20 @@
 [alias]
 
-	# Show a colorized commit graph with short hashes, refs, subjects, relative dates, and authors.
-	l = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+	# Show a commit graph with MadCrab colors for hashes, refs, relative dates, and authors.
+	l = "log --graph --pretty=format:'%C(#CC241D)%h%Creset -%C(#D79921)%d%Creset %s %C(#689D6A)(%cr) %C(bold #458588)<%an>%Creset' --abbrev-commit"
 
 	# View the current working tree status using the short format.
 	s = status -s
+
+[core]
+	# Use Git attributes to define line-ending conversion.
+	autocrlf = false
+
+	# Apply these ignore patterns across repositories.
+	excludesFile = ~/.config/git/ignore
+
+	# Apply these default attributes across repositories.
+	attributesFile = ~/.config/git/attributes
 
 [column]
 	# Show supported lists in columns when writing to a terminal.
