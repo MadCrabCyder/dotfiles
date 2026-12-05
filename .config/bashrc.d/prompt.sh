@@ -56,7 +56,7 @@ git_update_prompt_status() {
         summary+="↓"
     fi
 
-    GIT_PROMPT_STATUS="${branch}${summary:-✓}"
+    GIT_PROMPT_STATUS="${branch}·${summary:-✓}"
 }
 
 if declare -p precmd_functions >/dev/null 2>&1; then
@@ -68,4 +68,4 @@ fi
 
 git_update_prompt_status
 
-PS1='\[\e[32m\]${DOTS_PROMPT_STATUS}\[\e[0m\]\u@\h:\w${GIT_PROMPT_STATUS:+ (\[\e[32m\]${GIT_PROMPT_STATUS}\[\e[0m\])}\$ '
+PS1='\[\e[32m\]${DOTS_PROMPT_STATUS}\[\e[0m\]\u@\h:\w${GIT_PROMPT_STATUS:+ \[\e[32m\][${GIT_PROMPT_STATUS}]\[\e[0m\]}\$ '

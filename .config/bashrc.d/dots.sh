@@ -137,7 +137,7 @@ function dots_update_prompt_status {
     if [[ -z "$summary" ]]; then
         summary="✓"
     fi
-    DOTS_PROMPT_STATUS="[⋯:${summary}] "
+    DOTS_PROMPT_STATUS="[⋯${summary}] "
 }
 
 # Keep the dotfiles status visible in the prompt without printing during shell init.

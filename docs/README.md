@@ -12,12 +12,18 @@ The installer clones the repository into `~/.dots` and checks out the tracked ro
 
 Open a new Bash terminal to load the configuration.
 
-For an existing install, enable sparse checkout before pulling the new layout.
+## Update an existing install
+
+On each machine with an existing `~/.dots` install, run this once before your next pull.
 
 ```bash
 dots sparse-checkout set --cone .config
-dots pull
+dots pull --ff-only
 ```
+
+This keeps the repository's root files and `.config/` in your home checkout and skips `tools/` and `docs/` on future pulls. If you already pulled the new layout, running the sparse-checkout command also removes clean tracked copies of those files from your home checkout.
+
+If Git reports a missing upstream, follow the [upstream repair steps](#repair-upstream-tracking-on-an-existing-install), then retry the pull.
 
 ## Test in Fedora with Podman
 
@@ -43,12 +49,16 @@ dots_check
 
 ### Prompt indicators
 
-- `[⋯:✓]` Clean and up to date
-- `[⋯:↓]` Behind upstream
-- `[⋯:↑]` Ahead of upstream
-- `[⋯:!]` Local changes
-- `[⋯:↕]` Diverged from upstream
-- `[⋯:?]` No upstream configured
+| dots    | git        | Description            |
+| ------- | ---------- | ---------------------- |
+| `[⋯✓]` | `[main·✓]` | Clean and up to date   |
+| `[⋯↓]` | `[main·↓]` | Behind upstream        |
+| `[⋯↑]` | `[main·↑]` | Ahead of upstream      |
+| `[⋯!]` | `[main·!]` | Local changes          |
+| `[⋯↕]` | `[main·↕]` | Diverged from upstream |
+| `[⋯?]` | `[main·?]` | No upstream configured |
+
+Markers can combine. For example, `[main·!↓]` means the working tree has local changes and the branch is behind upstream.
 
 The prompt compares against the last fetched upstream. Run `dots_check` to fetch and compare with the latest remote state, or `dots_check --local` to use the last fetch.
 
