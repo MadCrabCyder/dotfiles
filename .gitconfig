@@ -1,0 +1,59 @@
+[alias]
+
+	# Show a colorized commit graph with short hashes, refs, subjects, relative dates, and authors.
+	l = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+
+	# View the current working tree status using the short format.
+	s = status -s
+
+[column]
+	# Show supported lists in columns when writing to a terminal.
+	ui = auto
+
+[branch]
+	# List branches with the most recently committed tips first.
+	sort = -committerdate
+
+[tag]
+	# Sort tags as version numbers, so v1.2 comes before v1.10.
+	sort = version:refname
+
+[init]
+	# Name the initial branch main when creating a repository.
+	defaultBranch = main
+
+[pull]
+	# Stop if the local and upstream branches have diverged.
+	ff = only
+
+[fetch]
+	# Remove remote-tracking branches that were deleted on the remote.
+	prune = true
+
+[diff]
+	# Make diffs easier to read when lines or blocks repeat.
+	algorithm = histogram
+
+	# Highlight moved lines in diffs with a distinct color.
+	colorMoved = plain
+
+	# Use prefixes that identify the sources being compared, such as index and worktree.
+	mnemonicPrefix = true
+
+	# Detect renames when comparing files.
+	renames = true
+
+[merge]
+	# Show the common ancestor in conflicts and trim matching lines at the edges.
+	conflictStyle = zdiff3
+
+[push]
+	# Push only the current branch and require a same-named upstream in the usual workflow.
+	# This has been Git's default since 2.0.
+	default = simple
+
+	# Set the upstream automatically when first pushing a branch.
+	autoSetupRemote = true
+
+	# Also push missing annotated tags reachable from the refs being pushed.
+	followTags = true
