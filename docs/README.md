@@ -1,7 +1,5 @@
 # Linux dotfiles
 
-My Bash, tmux, and Atuin configuration for Linux.
-
 ## Install
 
 Requires Bash, Git, curl, and SSH access to `MadCrabCyder/dotfiles` through the `gh_mcc` host alias in `~/.ssh/config`.
@@ -21,7 +19,17 @@ dots sparse-checkout set --cone .config
 dots pull
 ```
 
-Run `./tools/dots-test.sh` from the normal clone to test the installer in a disposable Fedora container.
+## Test in Fedora with Podman
+
+With Podman installed, run this from the repository root.
+
+```bash
+./tools/dots-test.sh
+```
+
+The script launches a disposable Fedora 44 container, installs Git, curl, OpenSSH clients, and tmux, then runs your working copy of the installer. It uses a temporary local Git remote with the committed dotfiles, so the checkout needs no GitHub SSH credentials.
+
+After verifying that the install tracks `origin/master` and omits `tools/` and `docs/` from the container's home directory, the script opens an interactive Bash shell with the dotfiles loaded. Run `dots_check` to check sync or start `tmux` to test its configuration. Type `exit` to remove the container and its temporary Git fixture.
 
 ## Manage dotfiles
 
