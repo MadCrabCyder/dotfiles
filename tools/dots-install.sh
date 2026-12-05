@@ -15,21 +15,29 @@ echo "📦 Cloning dotfiles from $DOTFILES_REPO..."
 # Clone as a bare repo
 git clone --bare --branch master "$DOTFILES_REPO" "$DOTFILES_DIR"
 
+# Write the cone rules before checkout so the conflict backup runs before Git populates the index.
+dots config core.sparseCheckout true
+dots config core.sparseCheckoutCone true
+mkdir -p "$DOTFILES_DIR/info"
+printf '%s\n' '/*' '!/*/' '/.config/' > "$DOTFILES_DIR/info/sparse-checkout"
+
 echo "📁 Backing up conflicting files..."
 mkdir -p "$BACKUP_DIR"
 
-conflicts=$(dots checkout 2>&1 | grep -E "^\s+" || true)
-if [[ -n "$conflicts" ]]; then
-    echo "$conflicts" | while read -r line; do
-        file=$(echo "$line" | awk '{print $1}')
-        mkdir -p "$BACKUP_DIR/$(dirname "$file")"
-        mv "$HOME/$file" "$BACKUP_DIR/$file"
-        echo "Backed up $HOME/$file -> $BACKUP_DIR/$file"
-    done
+dots ls-tree -r -z --name-only HEAD | while IFS= read -r -d '' file; do
+    case "$file" in
+        .config/*) ;;
+        */*) continue ;;
+    esac
 
-    echo "♻️ Retrying checkout..."
-    dots checkout
-fi
+    if [[ -e "$HOME/$file" || -L "$HOME/$file" ]]; then
+        mkdir -p "$BACKUP_DIR/$(dirname -- "$file")"
+        mv -- "$HOME/$file" "$BACKUP_DIR/$file"
+        echo "Backed up $HOME/$file -> $BACKUP_DIR/$file"
+    fi
+done
+
+dots read-tree -m -u HEAD
 
 dots config --local status.showUntrackedFiles no
 
